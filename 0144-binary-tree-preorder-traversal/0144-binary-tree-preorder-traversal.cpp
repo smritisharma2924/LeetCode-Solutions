@@ -11,16 +11,38 @@
  */
 class Solution {
 public:
-    void preorder(TreeNode* node, vector<int> &ans) {
-        if (node == NULL) return;
-        ans.push_back(node->val);
-        preorder(node->left, ans);
-        preorder(node->right, ans);
-    }
     vector<int> preorderTraversal(TreeNode* root) {
-        // preorder: node -> left -> right
         vector<int> ans;
-        preorder(root, ans);
+
+        while (root) {
+            // left doesnt exists
+            if (!root->left) {
+                ans.push_back(root->val);
+                root = root->right;
+            }
+            // left exists
+            else {
+                TreeNode *curr = root->left;
+                while (curr->right && curr->right != root) curr = curr->right;
+
+                // left part traversed
+                if (curr->right == root) {
+                    // remove link,
+                    curr->right = NULL;
+                    // go to right
+                    root = root->right;
+                }
+                // left part isnt traversed
+                else {
+                    // create link
+                    curr->right = root;
+                    // insert value
+                    ans.push_back(root->val);
+                    // go to left 
+                    root = root->left;
+                }
+            }
+        }
         return ans;
     }
 };
