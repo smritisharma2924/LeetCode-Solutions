@@ -12,15 +12,38 @@
 class Solution {
 public:
     // inorder: left->node->right
-    void inorder(TreeNode* node, vector<int>& ans) {
-        if (node == NULL) return;
-        inorder(node->left, ans);
-        ans.push_back(node->val);
-        inorder(node->right, ans);
-    }
     vector<int> inorderTraversal(TreeNode* root) {
         vector<int> ans;
-        inorder(root, ans);
+
+        while (root) {
+            // left doesnt exists
+            if (!root->left) {
+                ans.push_back(root->val);
+                root = root->right;
+            }
+            // left exists
+            else {
+                TreeNode *curr = root->left;
+                while (curr->right && curr->right != root) curr = curr->right;
+
+                // left part traversed
+                if (curr->right == root) {
+                    // remove link,
+                    curr->right = NULL;
+                    // write node's value,
+                   ans.push_back(root->val);
+                    // go to right
+                    root = root->right;
+                }
+                // left part isnt traversed
+                else {
+                    // create link
+                    curr->right = root;
+                    // go to left 
+                    root = root->left;
+                }
+            }
+        }
         return ans;
     }
 };
