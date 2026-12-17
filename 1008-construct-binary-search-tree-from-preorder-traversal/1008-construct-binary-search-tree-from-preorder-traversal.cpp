@@ -11,20 +11,15 @@
  */
 class Solution {
 public:
-    TreeNode* insert(TreeNode *&root, int data) {
-        if (!root) {
-            root = new TreeNode(data);
-            return root;
-        }
-        if (data < root->val) root->left = insert(root->left, data);
-        else root->right = insert(root->right, data);
+    TreeNode* bst(vector<int> &preorder, int &index, int lower, int upper) {
+        if (index == preorder.size() || preorder[index]<lower || preorder[index]>upper) return NULL;
+        TreeNode *root = new TreeNode(preorder[index++]);
+        root->left = bst(preorder, index, lower, root->val);
+        root->right = bst(preorder, index, root->val, upper);
         return root;
     }
     TreeNode* bstFromPreorder(vector<int>& preorder) {
-        TreeNode *root = NULL;
-        for (int i=0 ; i < preorder.size() ; i++) {
-            insert(root, preorder[i]);
-        }
-        return root;
+        int index=0;
+        return bst(preorder, index, INT_MIN, INT_MAX);
     }
 };
