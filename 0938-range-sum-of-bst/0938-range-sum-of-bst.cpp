@@ -11,20 +11,20 @@
  */
 class Solution {
 public:
-    void inorder(TreeNode *root, vector<int> &in) {
+    void find(TreeNode* root, int low, int high, int &sum) {
         if (!root) return;
-        inorder(root->left, in);
-        in.push_back(root->val);
-        inorder(root->right, in);
+        if (root->val > low && root->val > high) find(root->left, low, high, sum);
+        else if (root->val < low && root->val < high) find(root->right, low, high, sum);
+        else { // now go left node right
+            find(root->left, low, high, sum);
+            sum += root->val;
+            find(root->right, low, high, sum);            
+        }
         return;
     }
     int rangeSumBST(TreeNode* root, int low, int high) {
-        vector<int> in;
-        inorder(root, in);
         int sum=0;
-        for (int i=0 ; i < in.size() ; i++) {
-            if (in[i] >= low && in[i] <= high) sum += in[i];
-        }
+        find(root, low, high, sum);
         return sum;
     }
 };
